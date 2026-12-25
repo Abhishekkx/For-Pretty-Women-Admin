@@ -1,0 +1,29 @@
+{
+  "name": "hand-picked-admin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "setup": "node scripts/setup.mjs",
+    "deploy:rules": "npm run setup && firebase deploy --only firestore:rules,storage",
+    "deploy": "npm run setup && npm run build && firebase deploy --only hosting:admin",
+    "test": "node --test test/csv.test.mjs && firebase emulators:exec --only firestore,storage --project demo-handpicked \"node --test test/rules.test.mjs\""
+  },
+  "dependencies": {
+    "@fontsource-variable/afacad": "^5.3.1",
+    "@fontsource/elsie": "^5.3.1",
+    "firebase": "^13.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
